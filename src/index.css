@@ -1,0 +1,235 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    @apply bg-white text-gray-800 antialiased overflow-x-hidden;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth professional pillar card animations */
+@keyframes pillarFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pillar-card-hidden {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.pillar-card-reveal {
+  animation: pillarFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pillar-card-hidden,
+  .pillar-card-reveal {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+@keyframes galleryProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.gallery-progress-bar {
+  transform-origin: left;
+  animation: galleryProgress 2s linear forwards;
+}
+
+@keyframes panelImgEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateX(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+  }
+}
+
+@keyframes panelTextEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-img-enter {
+  animation: panelImgEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.panel-text-enter {
+  animation: panelTextEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes textRevealUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.text-reveal-hidden {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.text-reveal-up {
+  opacity: 0;
+  animation: textRevealUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.text-delay-1 {
+  animation-delay: 80ms;
+}
+
+.text-delay-2 {
+  animation-delay: 190ms;
+}
+
+.text-delay-3 {
+  animation-delay: 300ms;
+}
+
+.text-delay-4 {
+  animation-delay: 420ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-progress-bar,
+  .panel-img-enter,
+  .panel-text-enter,
+  .text-reveal-hidden,
+  .text-reveal-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Modal & location button polish animations */
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes locShimmer {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  55%,
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.modal-backdrop-enter {
+  animation: backdropFadeIn 0.22s ease-out forwards;
+}
+
+.modal-pop-enter {
+  animation: modalPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.loc-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+  animation: locShimmer 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop-enter,
+  .modal-pop-enter,
+  .loc-shimmer::after {
+    animation: none;
+  }
+}
+
+/* Continuous seamless rotating marquee track */
+@keyframes marqueeRotate {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.industries-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeRotate 34s linear infinite;
+  will-change: transform;
+}
+
+.industries-marquee-wrapper:hover .industries-marquee-track,
+.industries-marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .industries-marquee-track {
+    animation: none;
+  }
+}

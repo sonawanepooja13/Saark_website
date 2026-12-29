@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+dist-ssr/
+
+# Local & editor files
+.env
+.env.local
+.env.*.local
+*.local
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Raw source assets (already processed into public/images/)
+panels_all_photos/
+*.pdf
