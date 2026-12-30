@@ -19,3 +19,8 @@ Thumbs.db
 # Raw source assets (already processed into public/images/)
 panels_all_photos/
 *.pdf
+# Product datasheets linked from the website
+!public/doc/*.pdf
+
+# Original screenshots with customer and staff names. Never upload.
+private-originals/
